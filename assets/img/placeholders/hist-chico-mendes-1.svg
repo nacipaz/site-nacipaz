@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7EFEA"/>
+      <stop offset="100%" stop-color="#D9E4DD"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="640" fill="url(#g)"/>
+  <circle cx="738" cy="140" r="140" fill="#07552D" opacity="0.10"/>
+  <circle cx="162" cy="512" r="179" fill="#E8A325" opacity="0.12"/>
+  <rect x="230" y="262" width="440" height="116" rx="14" fill="#FFFFFF" fill-opacity="0.86" stroke="#07552D" stroke-opacity="0.18"/>
+  <text x="50%" y="312" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#07552D">Chico Mendes na Paz — Foto 1</text>
+  <text x="50%" y="346" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#526058">Coloque a foto em assets/img/hist-chico-mendes-1.jpg</text>
+</svg>

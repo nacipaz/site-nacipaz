@@ -1,0 +1,33 @@
+GUIA RÁPIDO DE FOTOS — SITE ESTÁTICO NACIPAZ
+
+Basta salvar as fotos reais da NACIPAZ nesta pasta (assets/img/) usando exatamente os nomes abaixo.
+O site detecta as fotos automaticamente; enquanto um arquivo não estiver aqui, ele exibe um espaço reservado elegante.
+
+Logotipo:
+- logo-nacipaz.png (fundo transparente, quadrado, ex.: 256x256 px)
+
+Página Inicial (index.html):
+- hero-home.jpg (foto da bandeira / comunidade — horizontal)
+- comunidade-home.jpg (reunião na sede)
+- proj-renda.jpg (oficina de corte e costura)
+- proj-digital.jpg (inclusão digital)
+- proj-natureza.jpg (horta comunitária)
+- trajetória: trajetoria-home.jpg (encontro no salão)
+- participe-home.jpg (plantio / ação comunitária)
+
+Quem somos (quem-somos.html):
+- banner-quem-somos.jpg (horizontal)
+- quem-somos-reuniao.jpg
+- quem-somos-horta.jpg
+
+Projetos (projetos.html):
+- banner-projetos.jpg (horizontal)
+- acao-1.jpg, acao-2.jpg, acao-3.jpg, acao-4.jpg (carrossel "Mais ações em andamento")
+- hist-chico-mendes-1.jpg, hist-chico-mendes-2.jpg (carrossel Chico Mendes na Paz)
+- hist-incluindo-1.jpg, hist-incluindo-2.jpg (carrossel Incluindo Cidadãos)
+
+Cursos (cursos.html):
+- banner-cursos.jpg (horizontal)
+
+Participe (participe.html):
+- banner-participe.jpg (horizontal)
