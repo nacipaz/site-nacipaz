@@ -86,14 +86,14 @@
 
     if (state.code === "aberto") {
       btnHTML = isPreview
-        ? `<a class="btn btn--primary" href="cursos.html?curso=${encodeURIComponent(course.id)}">Ver detalhes e inscrever-se</a>`
+        ? `<a class="btn btn--primary" href="cursos?curso=${encodeURIComponent(course.id)}">Ver detalhes e inscrever-se</a>`
         : `<button type="button" class="btn btn--primary" data-open-enroll="${escapeHTML(course.id)}">Inscrever-se agora</button>`;
     } else if (state.code === "lista_espera") {
       cardModifier = "course-card--waitlist";
       badgeClass = "badge--waitlist";
       spotsLabel = `Vagas preenchidas (${state.total}/${state.total}) — fila aberta`;
       btnHTML = isPreview
-        ? `<a class="btn btn--amber" href="cursos.html?curso=${encodeURIComponent(course.id)}">Entrar na lista de espera</a>`
+        ? `<a class="btn btn--amber" href="cursos?curso=${encodeURIComponent(course.id)}">Entrar na lista de espera</a>`
         : `<button type="button" class="btn btn--amber" data-open-enroll="${escapeHTML(course.id)}">Entrar na lista de espera</button>`;
     } else if (state.code === "em_breve") {
       cardModifier = "course-card--soon";
