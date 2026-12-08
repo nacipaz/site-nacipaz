@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursos e oficinas — Associação NACIPAZ</title>
+  <meta name="description" content="Confira os cursos e oficinas gratuitos da NACIPAZ no bairro Mário Quintana, acompanhe vagas em tempo real e faça sua inscrição.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Associação NACIPAZ">
+  <meta property="og:title" content="Cursos e oficinas — Associação NACIPAZ">
+  <meta property="og:description" content="Confira os cursos e oficinas gratuitos da NACIPAZ no bairro Mário Quintana, acompanhe vagas em tempo real e faça sua inscrição.">
+  <meta property="og:url" content="https://www.nacipaz.com/cursos.html">
+  <meta property="og:image" content="https://www.nacipaz.com/assets/img/hero-home.jpg">
+  <link rel="icon" href="assets/img/logo-nacipaz.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Google Analytics 4 (mesma propriedade do site atual) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZCDJL1XX6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZZCDJL1XX6');
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo-nacipaz.png" onerror="this.onerror=null;this.src='assets/img/placeholders/logo-nacipaz.svg';" alt="Logotipo da Associação NACIPAZ">
+        <span>Associação NACIPAZ</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="quem-somos.html" class="nav-link">Quem somos</a>
+        <a href="projetos.html" class="nav-link">Projetos</a>
+        <a href="cursos.html" class="nav-link is-active">Cursos</a>
+        <a href="participe.html" class="btn btn--primary btn--sm nav-cta">Participe</a>
+      </nav>
+
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-mobile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav id="nav-mobile" class="nav-mobile" aria-label="Navegação mobile">
+    <a href="index.html" class="nav-link">Início</a>
+    <a href="quem-somos.html" class="nav-link">Quem somos</a>
+    <a href="projetos.html" class="nav-link">Projetos</a>
+    <a href="cursos.html" class="nav-link is-active">Cursos e oficinas</a>
+    <a href="participe.html" class="btn btn--primary">Quero participar</a>
+  </nav>
+
+  <main>
+    <section class="page-banner">
+      <div class="page-banner__bg" aria-hidden="true">
+        <img src="assets/img/banner-cursos.jpg" onerror="this.onerror=null;this.src='assets/img/placeholders/banner-cursos.svg';" alt="">
+      </div>
+      <div class="container page-banner__content">
+        <span class="eyebrow">Formação comunitária</span>
+        <h1>Cursos e oficinas</h1>
+        <p>Inscreva-se nas turmas abertas da NACIPAZ. As vagas e os períodos de inscrição são atualizados diretamente pela nossa equipe.</p>
+      </div>
+    </section>
+
+    <section class="section section--sand">
+      <div class="container">
+        <!-- Aviso automático exibido apenas antes de conectar a planilha do Google Workspace -->
+        <div id="courses-demo-banner" class="demo-banner" hidden>
+          <span><strong>Modo demonstração ativo:</strong> estes cursos são exemplos para você testar filtros, datas, vagas e lista de espera. Assim que conectarmos a Planilha do Google Workspace em <code>js/config.js</code>, este aviso some automaticamente.</span>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar cursos por situação">
+          <button type="button" class="filter-pill is-active" data-course-filter="todos">Todos</button>
+          <button type="button" class="filter-pill" data-course-filter="aberto">Inscrições abertas</button>
+          <button type="button" class="filter-pill" data-course-filter="lista_espera">Lista de espera</button>
+          <button type="button" class="filter-pill" data-course-filter="em_breve">Em breve</button>
+          <button type="button" class="filter-pill" data-course-filter="encerrado">Encerrados</button>
+        </div>
+
+        <div id="courses-grid" class="cards-grid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container--narrow reveal" style="text-align:center;">
+        <span class="eyebrow">Quer sugerir ou ministrar uma oficina?</span>
+        <h2>Compartilhe seu conhecimento com a comunidade</h2>
+        <p style="color:var(--muted); margin-bottom:1.6rem;">A maior parte das atividades da NACIPAZ nasce de parcerias e do voluntariado. Se você gostaria de propor um curso, oficina ou roda de conversa, fale com nossa equipe.</p>
+        <div class="btn-group btn-group--center">
+          <a href="participe.html" class="btn btn--primary">Propor curso ou ser voluntário</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Inscrição em Curso -->
+  <div id="course-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-course-title">
+    <div class="modal">
+      <button id="course-modal-close" class="modal__close" type="button" aria-label="Fechar janela">✕</button>
+
+      <div id="course-modal-form-wrap">
+        <span id="modal-course-badge" class="badge badge--open" style="margin-bottom:0.75rem;">Vaga disponível</span>
+        <h2 id="modal-course-title" style="font-size:1.45rem; margin-bottom:0.3rem;">Nome do curso</h2>
+        <p id="modal-course-meta" style="font-size:0.9rem; color:var(--muted); margin-bottom:1.35rem;"></p>
+
+        <form id="course-enroll-form">
+          <div class="form-group">
+            <label for="enroll-name">Nome completo *</label>
+            <input id="enroll-name" type="text" autocomplete="name" maxlength="120" required>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="enroll-whatsapp">WhatsApp</label>
+              <input id="enroll-whatsapp" type="tel" autocomplete="tel" maxlength="40" placeholder="(51) 99999-9999">
+            </div>
+            <div class="form-group">
+              <label for="enroll-email">E-mail</label>
+              <input id="enroll-email" type="email" autocomplete="email" maxlength="254" placeholder="voce@exemplo.com">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="enroll-neighborhood">Bairro / Vila</label>
+            <input id="enroll-neighborhood" type="text" maxlength="100" placeholder="Ex.: Mário Quintana">
+          </div>
+
+          <div class="form-group">
+            <label for="enroll-notes">Alguma observação ou dúvida? (opcional)</label>
+            <textarea id="enroll-notes" maxlength="500" style="min-height:80px;"></textarea>
+          </div>
+
+          <div class="trap" aria-hidden="true">
+            <label for="enroll-website">Deixe este campo vazio</label>
+            <input id="enroll-website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <p class="form-privacy">Usaremos seus dados apenas para confirmar sua vaga e informar sobre o início do curso. Informe pelo menos WhatsApp ou e-mail.</p>
+          <button id="course-enroll-submit" type="submit" class="btn btn--primary" style="width:100%;">Confirmar inscrição</button>
+          <p id="course-enroll-status" class="form-status" role="alert" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="course-modal-success" class="form-success" hidden>
+        <div class="form-success__icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h3 id="modal-success-title" style="font-size:1.45rem;">Inscrição recebida!</h3>
+        <p id="modal-success-text" style="color:var(--muted);"></p>
+        <p id="modal-success-demo" style="font-size:0.84rem; color:#8A5300; background:#FDF5E6; padding:0.65rem; border-radius:8px;" hidden>Teste local realizado com sucesso (nenhum dado foi enviado ainda porque a planilha do Workspace ainda será conectada).</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">NACIPAZ — Associação Espaço Comunitário Natureza, Cidadania e Paz</div>
+          <p>Organização comunitária sem fins lucrativos atuante desde 2003 no bairro Mário Quintana e no entorno do Parque Chico Mendes, em Porto Alegre – RS.</p>
+          <ul class="footer-nav" aria-label="Links do rodapé">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="quem-somos.html">Quem somos</a></li>
+            <li><a href="projetos.html">Projetos</a></li>
+            <li><a href="cursos.html">Cursos</a></li>
+            <li><a href="participe.html">Participe</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Contato e localização</div>
+          <p>Avenida Martim Félix Berta, 2355<br>Bairro Mário Quintana — Porto Alegre, RS</p>
+          <p><a class="footer-link" href="mailto:administracao@nacipaz.com">administracao@nacipaz.com</a></p>
+        </div>
+
+        <div>
+          <div class="footer-title">Redes sociais</div>
+          <p>Acompanhe oficinas, encontros e novidades da comunidade.</p>
+          <div class="social-row">
+            <a class="social-btn" data-social="instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram da NACIPAZ">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a class="social-btn" data-social="facebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook da NACIPAZ">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Associação Espaço Comunitário Natureza, Cidadania e Paz (NACIPAZ).</span>
+        <span>Porto Alegre • Rio Grande do Sul</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cursos.js"></script>
+</body>
+</html>
