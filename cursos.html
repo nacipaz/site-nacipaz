@@ -10,7 +10,7 @@
   <meta property="og:site_name" content="Associação NACIPAZ">
   <meta property="og:title" content="Cursos e oficinas — Associação NACIPAZ">
   <meta property="og:description" content="Confira os cursos e oficinas gratuitos da NACIPAZ no bairro Mário Quintana, acompanhe vagas em tempo real e faça sua inscrição.">
-  <meta property="og:url" content="https://www.nacipaz.com/cursos.html">
+  <meta property="og:url" content="https://www.nacipaz.com/cursos">
   <meta property="og:image" content="https://www.nacipaz.com/assets/img/hero-home.jpg">
   <link rel="icon" href="assets/img/logo-nacipaz.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +68,7 @@
       <div class="container page-banner__content">
         <span class="eyebrow">Formação comunitária</span>
         <h1>Cursos e oficinas</h1>
-        <p>Inscreva-se nas turmas abertas da NACIPAZ. As vagas e os períodos de inscrição são atualizados diretamente pela nossa equipe.</p>
+        <p>Inscreva-se nas turmas abertas da NACIPAZ ou manifeste interesse nos cursos em planejamento para as próximas edições.</p>
       </div>
     </section>
 
@@ -84,6 +84,7 @@
           <button type="button" class="filter-pill" data-course-filter="aberto">Inscrições abertas</button>
           <button type="button" class="filter-pill" data-course-filter="lista_espera">Lista de espera</button>
           <button type="button" class="filter-pill" data-course-filter="em_breve">Em breve</button>
+          <button type="button" class="filter-pill" data-course-filter="interesse">Em planejamento</button>
           <button type="button" class="filter-pill" data-course-filter="encerrado">Encerrados</button>
         </div>
 
@@ -107,7 +108,7 @@
     </section>
   </main>
 
-  <!-- Modal de Inscrição em Curso -->
+  <!-- Modal de Inscrição / Manifestação de Interesse -->
   <div id="course-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-course-title">
     <div class="modal">
       <button id="course-modal-close" class="modal__close" type="button" aria-label="Fechar janela">✕</button>
@@ -139,6 +140,28 @@
             <input id="enroll-neighborhood" type="text" maxlength="100" placeholder="Ex.: Mário Quintana">
           </div>
 
+          <div id="enroll-shifts-group" class="form-group" hidden>
+            <span class="form-label-like">Turnos de preferência <small>(pode marcar mais de um)</small></span>
+            <div class="shifts-grid" role="group" aria-label="Turnos de preferência">
+              <label class="shift-chip">
+                <input type="checkbox" name="enroll-shifts" value="Manhã">
+                <span>Manhã</span>
+              </label>
+              <label class="shift-chip">
+                <input type="checkbox" name="enroll-shifts" value="Tarde">
+                <span>Tarde</span>
+              </label>
+              <label class="shift-chip">
+                <input type="checkbox" name="enroll-shifts" value="Noite">
+                <span>Noite</span>
+              </label>
+              <label class="shift-chip">
+                <input type="checkbox" name="enroll-shifts" value="Sábados">
+                <span>Sábados</span>
+              </label>
+            </div>
+          </div>
+
           <div class="form-group">
             <label for="enroll-notes">Alguma observação ou dúvida? (opcional)</label>
             <textarea id="enroll-notes" maxlength="500" style="min-height:80px;"></textarea>
@@ -149,7 +172,7 @@
             <input id="enroll-website" type="text" tabindex="-1" autocomplete="off">
           </div>
 
-          <p class="form-privacy">Usaremos seus dados apenas para confirmar sua vaga e informar sobre o início do curso. Informe pelo menos WhatsApp ou e-mail.</p>
+          <p id="modal-privacy-note" class="form-privacy">Usaremos seus dados apenas para confirmar sua vaga e informar sobre o início do curso. Informe pelo menos WhatsApp ou e-mail.</p>
           <button id="course-enroll-submit" type="submit" class="btn btn--primary" style="width:100%;">Confirmar inscrição</button>
           <p id="course-enroll-status" class="form-status" role="alert" aria-live="polite"></p>
         </form>
