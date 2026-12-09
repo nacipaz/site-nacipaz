@@ -1282,3 +1282,104 @@ textarea {
     align-items: flex-start;
   }
 }
+/* ---------- Cursos em planejamento ("Tenho interesse") & Turnos ---------- */
+.badge--interest {
+  background: #E6F2F5;
+  color: #0F5C6E;
+}
+
+.course-card--interest {
+  border-top: 3px solid #0F5C6E;
+}
+
+.btn--interest {
+  background: #0F5C6E;
+  color: #FFFFFF;
+  border: 1.5px solid #0F5C6E;
+}
+
+.btn--interest:hover,
+.btn--interest:focus-visible {
+  background: #0B4654;
+  border-color: #0B4654;
+  color: #FFFFFF;
+}
+
+.courses-section-divider {
+  grid-column: 1 / -1;
+  padding-bottom: 0.4rem;
+}
+
+.courses-section-divider--spaced {
+  margin-top: 1.8rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.courses-section-divider h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  margin: 0.2rem 0 0.45rem;
+}
+
+.courses-section-divider p {
+  color: var(--muted);
+  max-width: 68ch;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.form-label-like {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.form-label-like small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.shifts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.shift-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid #D7DDD9;
+  border-radius: 10px;
+  background: #FFFFFF;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.shift-chip:hover {
+  border-color: #0F5C6E;
+}
+
+.shift-chip input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0F5C6E;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.shift-chip:has(input:checked) {
+  border-color: #0F5C6E;
+  background: #E6F2F5;
+  color: #0B4654;
+}
+
+@media (min-width: 480px) {
+  .shifts-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
