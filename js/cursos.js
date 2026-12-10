@@ -23,6 +23,8 @@
   let allCourses = [];
   let activeFilter = "todos";
   let selectedCourse = null;
+  let urlParamHandled = false; // o ?curso= da URL abre o modal uma única vez
+  let lastTrigger = null;      // elemento que abriu o modal (recebe o foco de volta ao fechar)
 
   function todayISO() {
     const now = new Date();
@@ -102,8 +104,20 @@
       .replace(/"/g, "&quot;");
   }
 
+  // Foto opcional do curso: nome de arquivo em assets/img/ (ex.: "costura.jpeg") ou endereço https://
+  function courseImageSrc(val) {
+    const s = String(val || "").trim();
+    if (/^https:\/\/\S+$/i.test(s)) return s;
+    if (/^[\w.-]+\.(jpe?g|png|webp)$/i.test(s)) return `assets/img/${s}`;
+    return "";
+  }
+
   function renderCourseCard(course, isPreview) {
     const state = computeCourseState(course);
+    const imgSrc = courseImageSrc(course.imagem);
+    const mediaHTML = imgSrc
+      ? `<div class="course-card__media"><img src="${escapeHTML(imgSrc)}" alt="" loading="lazy"></div>`
+      : "";
     const pct = state.total > 0 ? Math.min(100, Math.round((state.taken / state.total) * 100)) : 0;
 
     let cardModifier = "";
@@ -155,6 +169,7 @@
 
     return `
       <article class="course-card ${cardModifier}">
+        ${mediaHTML}
         <div class="course-card__top">
           <span class="course-cat">${escapeHTML(course.categoria)}</span>
           <span class="badge ${badgeClass}">${escapeHTML(state.label)}</span>
@@ -257,6 +272,13 @@
 
   function renderHomePreview() {
     if (!homePreviewGrid) return;
+    if (!allCourses.length) {
+      homePreviewGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+        <h3>Novas turmas em breve</h3>
+        <p>Ainda não há cursos publicados. Veja a página <a href="cursos"><strong>Cursos e oficinas</strong></a> ou deixe seu interesse em <a href="participe"><strong>Participe</strong></a>.</p>
+      </div>`;
+      return;
+    }
     const priority = { aberto: 1, lista_espera: 2, em_breve: 3, interesse: 4, encerrado: 5 };
     const topCourses = [...allCourses]
       .sort((a, b) => priority[computeCourseState(a).code] - priority[computeCourseState(b).code])
@@ -273,6 +295,7 @@
     const showShifts = isInterest || /a definir/i.test(course.diasHorarios || "");
 
     selectedCourse = { course, state };
+    if (!modalBackdrop.classList.contains("is-open")) lastTrigger = document.activeElement;
 
     document.getElementById("modal-course-title").textContent = course.titulo;
     document.getElementById("modal-course-meta").textContent = `${course.diasHorarios || "Horário a definir"} • ${course.local || "Sede NACIPAZ"}`;
@@ -320,6 +343,8 @@
     modalBackdrop.classList.remove("is-open");
     document.body.style.overflow = "";
     selectedCourse = null;
+    if (lastTrigger && document.body.contains(lastTrigger)) lastTrigger.focus();
+    lastTrigger = null;
   }
 
   if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
@@ -328,14 +353,37 @@
       if (e.target === modalBackdrop) closeModal();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) closeModal();
+      if (!modalBackdrop.classList.contains("is-open")) return;
+      if (e.key === "Escape") {
+        closeModal();
+        return;
+      }
+      // Mantém o Tab circulando dentro do modal enquanto ele está aberto
+      if (e.key === "Tab") {
+        const focusables = Array.from(
+          modalBackdrop.querySelectorAll("button, a[href], input, select, textarea")
+        ).filter((el) => !el.disabled && el.tabIndex !== -1 && el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
   }
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       activeFilter = btn.getAttribute("data-course-filter");
-      filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+      filterButtons.forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
       renderFullGrid();
     });
   });
@@ -472,17 +520,20 @@
       renderHomePreview();
       checkUrlCourseParam();
     } catch (err) {
-      if (fullGrid) {
-        fullGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+      const errorHTML = `<div class="empty-state" style="grid-column:1/-1;">
           <h3>Não foi possível carregar os cursos agora</h3>
           <p>Atualize a página em alguns segundos ou entre em contato pela página <a href="participe"><strong>Participe</strong></a>.</p>
         </div>`;
-      }
+      if (fullGrid) fullGrid.innerHTML = errorHTML;
+      if (homePreviewGrid) homePreviewGrid.innerHTML = errorHTML;
     }
   }
 
   function checkUrlCourseParam() {
-    if (!fullGrid) return;
+    // Só na primeira carga: depois de uma inscrição a lista é recarregada e,
+    // sem esta trava, o modal reabria por cima da mensagem de sucesso.
+    if (!fullGrid || urlParamHandled) return;
+    urlParamHandled = true;
     const params = new URLSearchParams(window.location.search);
     const courseId = params.get("curso");
     if (!courseId) return;
@@ -492,6 +543,10 @@
       if (state.code === "aberto" || state.code === "lista_espera" || state.code === "interesse") {
         openModal(found);
       }
+    }
+    // Limpa o ?curso= da barra de endereço (atualizar a página não reabre o modal)
+    if (window.history && history.replaceState) {
+      history.replaceState(null, "", window.location.pathname + window.location.hash);
     }
   }
 

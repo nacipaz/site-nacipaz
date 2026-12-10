@@ -15,30 +15,53 @@
   const toggleBtn = document.getElementById("menu-toggle");
   const mobileNav = document.getElementById("nav-mobile");
   if (toggleBtn && mobileNav) {
+    const closeMenu = () => {
+      mobileNav.classList.remove("is-open");
+      toggleBtn.setAttribute("aria-expanded", "false");
+      toggleBtn.setAttribute("aria-label", "Abrir menu");
+      document.body.style.overflow = "";
+    };
+
     toggleBtn.addEventListener("click", () => {
       const open = mobileNav.classList.toggle("is-open");
       toggleBtn.setAttribute("aria-expanded", String(open));
+      toggleBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
       document.body.style.overflow = open ? "hidden" : "";
     });
 
+    // Fecha com a tecla Esc e devolve o foco ao botão do menu
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mobileNav.classList.contains("is-open")) {
+        closeMenu();
+        toggleBtn.focus();
+      }
+    });
+
     mobileNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileNav.classList.remove("is-open");
-        toggleBtn.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-      });
+      link.addEventListener("click", closeMenu);
     });
   }
 
-  // 3) Links de redes sociais vindos do config.js
-  if (window.NACIPAZ_CONFIG && window.NACIPAZ_CONFIG.SOCIAL) {
-    document.querySelectorAll("[data-social]").forEach((el) => {
-      const key = el.getAttribute("data-social");
-      if (window.NACIPAZ_CONFIG.SOCIAL[key]) {
-        el.setAttribute("href", window.NACIPAZ_CONFIG.SOCIAL[key]);
-      }
-    });
-  }
+  // 3) Links de redes sociais e WhatsApp vindos do config.js
+  //    Links sem endereço configurado ficam ocultos (nada de botão que leva a "#")
+  const social = (window.NACIPAZ_CONFIG && window.NACIPAZ_CONFIG.SOCIAL) || {};
+  const waDigits = String(social.whatsapp || "").replace(/\D/g, "");
+  const socialUrl = (key) => {
+    if (key === "whatsapp") return waDigits.length >= 12 ? `https://wa.me/${waDigits}` : "";
+    return social[key] || "";
+  };
+  document.querySelectorAll("[data-social]").forEach((el) => {
+    const url = socialUrl(el.getAttribute("data-social"));
+    if (url) {
+      el.setAttribute("href", url);
+      el.hidden = false;
+    } else if (el.classList.contains("social-btn")) {
+      el.hidden = true;
+    }
+  });
+  document.querySelectorAll("[data-whatsapp-block]").forEach((el) => {
+    el.hidden = !socialUrl("whatsapp");
+  });
 
   // 4) Scroll Reveal com IntersectionObserver
   const revealEls = document.querySelectorAll(".reveal");

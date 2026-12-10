@@ -6,7 +6,10 @@ window.NACIPAZ_CONFIG = {
   // 1) Redes sociais (cole os links oficiais da NACIPAZ)
   SOCIAL: {
     instagram: "https://www.instagram.com/nacipazpoa",
-    facebook: "https://www.facebook.com/nacipazpoa"
+    facebook: "https://www.facebook.com/nacipazpoa",
+    // WhatsApp da associação com DDI e DDD, só números (ex.: "5551999999999").
+    // Enquanto estiver vazio, o botão de WhatsApp não aparece no site.
+    whatsapp: ""
   },
 
   // 2) URL do Web App do Google Apps Script para o formulário "Participe"
@@ -34,7 +37,8 @@ window.NACIPAZ_CONFIG = {
       dataEncerramento: "2027-12-31",
       vagasTotais: 20,
       inscritos: 14,
-      permiteListaEspera: true
+      permiteListaEspera: true,
+      imagem: "costura.jpeg" // opcional: nome de um arquivo em assets/img/ (ou endereço https://)
     },
     {
       id: "informatica-cidada-2026-2",
@@ -49,7 +53,8 @@ window.NACIPAZ_CONFIG = {
       dataEncerramento: "2027-12-31",
       vagasTotais: 15,
       inscritos: 15,
-      permiteListaEspera: true
+      permiteListaEspera: true,
+      imagem: "smartphone.jpg"
     },
     {
       id: "horta-agroecologia-2026-2",
