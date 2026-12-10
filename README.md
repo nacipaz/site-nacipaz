@@ -36,5 +36,11 @@ Consulte a lista em `assets/img/LEIA-ME-FOTOS.txt` e copie as imagens reais da a
 
 Abra `js/config.js` e preencha:
 - `SOCIAL.instagram` e `SOCIAL.facebook` com os endereços oficiais;
+- `SOCIAL.whatsapp` com o número da associação (DDI + DDD, só números, ex.: `5551999999999`). Enquanto estiver vazio, o botão de WhatsApp não aparece;
 - `CURSOS_API_URL` com a URL do Web App do Apps Script da planilha de Cursos;
 - `PARTICIPE_API_URL` com a URL do Web App do Apps Script de Participe (com `doPost` retornando JSON).
+
+
+## Foto nos cards de cursos (opcional)
+
+Na planilha de Cursos, crie uma coluna `imagem` e escreva o nome de um arquivo que esteja em `assets/img/` (ex.: `costura.jpeg`, `saboaria.jpg`, `madeira.jpg`). O Apps Script precisa devolver esse campo junto com os demais. Cursos sem imagem continuam aparecendo normalmente.
