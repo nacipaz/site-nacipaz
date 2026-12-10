@@ -796,6 +796,26 @@ p:last-child { margin-bottom: 0; }
   box-shadow: var(--shadow-md);
 }
 
+.course-card__media {
+  margin: -1.55rem -1.55rem 1.15rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius-md) - 4px) calc(var(--radius-md) - 4px) 0 0;
+  background: var(--green-soft);
+}
+
+.course-card__media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.form-whatsapp {
+  margin: -0.6rem 0 1.4rem;
+  font-size: 0.95rem;
+}
+
+.form-whatsapp a { font-weight: 600; text-decoration: underline; }
+
 .course-card--waitlist { border-top-color: var(--amber); }
 .course-card--closed { border-top-color: #9BA7A0; opacity: 0.86; }
 .course-card--soon { border-top-color: #3E7B5B; }
@@ -938,13 +958,16 @@ p:last-child { margin-bottom: 0; }
   justify-content: center;
   padding: 1rem;
   opacity: 0;
+  visibility: hidden; /* fechado: fora do alcance do Tab e dos leitores de tela */
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
 }
 
 .modal-backdrop.is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  transition: opacity 0.2s ease;
 }
 
 .modal {
@@ -1215,13 +1238,14 @@ textarea {
 }
 
 /* ---------- Animações suaves de rolagem (Scroll Reveal) ---------- */
-.reveal {
+/* Só esconde quando o JavaScript está ativo: sem JS (ou com JS lento) o conteúdo continua visível */
+.js .reveal {
   opacity: 0;
   transform: translateY(22px);
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1231,7 +1255,7 @@ textarea {
 .reveal[data-delay="3"] { transition-delay: 0.24s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
 
@@ -1383,3 +1407,9 @@ textarea {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* ---------- Páginas de texto (Política de privacidade) ---------- */
+.page-banner--compact { padding: clamp(2.4rem, 4vw, 3.4rem) 0; }
+.prose h2 { font-size: 1.35rem; margin: 2.1rem 0 0.6rem; }
+.prose p { max-width: 68ch; }
+.prose a { text-decoration: underline; }
