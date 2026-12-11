@@ -14,7 +14,7 @@ window.NACIPAZ_CONFIG = {
 
   // 2) URL do Web App do Google Apps Script para o formulário "Participe"
   // Enquanto estiver vazio "", o formulário funciona em modo demonstração local.
-  PARTICIPE_API_URL: "https://script.google.com/macros/s/AKfycbxDsOljIBy7uu39iTkvn4nBhVOB27VV7pxRTbF0o4oM71s0a6DKUaUmy_PpxGHvB7lFVA/exec",
+  PARTICIPE_API_URL: "https://script.google.com/macros/s/AKfycbzFHREfgqdDLdwknmEpfD5b6VuyJ4OELAMJJHN1geXe-YRMkbRj3bKrY_8SBbPX1ZvffA/exec",
 
   // 3) URL do Web App do Google Apps Script para o módulo "Cursos e Oficinas"
   // Quando preenchido, o site lê os cursos direto da Planilha Google do Workspace
